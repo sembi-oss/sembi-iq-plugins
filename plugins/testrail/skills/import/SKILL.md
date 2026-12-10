@@ -14,6 +14,9 @@ allowed-tools:
   - "Bash(ls *)"
   - "Write(//**/testrail-import/**)"
   - "Edit(//**/testrail-import/**)"
+  # Each TestRail tool under the three names it can have, by how the server was
+  # connected: by the user as `testrail`, bundled by this plugin's .mcp.json, or
+  # as the TestRail connector from Claude's directory.
   - mcp__testrail__get_projects
   - mcp__testrail__get_project
   - mcp__testrail__get_suites
@@ -27,6 +30,32 @@ allowed-tools:
   - mcp__testrail__add_section
   - mcp__testrail__add_case
   - mcp__testrail__add_cases
+  - mcp__plugin_testrail_testrail__get_projects
+  - mcp__plugin_testrail_testrail__get_project
+  - mcp__plugin_testrail_testrail__get_suites
+  - mcp__plugin_testrail_testrail__get_templates
+  - mcp__plugin_testrail_testrail__get_case_fields
+  - mcp__plugin_testrail_testrail__get_priorities
+  - mcp__plugin_testrail_testrail__get_case_types
+  - mcp__plugin_testrail_testrail__get_case
+  - mcp__plugin_testrail_testrail__get_cases
+  - mcp__plugin_testrail_testrail__get_sections
+  - mcp__plugin_testrail_testrail__add_section
+  - mcp__plugin_testrail_testrail__add_case
+  - mcp__plugin_testrail_testrail__add_cases
+  - mcp__claude_ai_TestRail__get_projects
+  - mcp__claude_ai_TestRail__get_project
+  - mcp__claude_ai_TestRail__get_suites
+  - mcp__claude_ai_TestRail__get_templates
+  - mcp__claude_ai_TestRail__get_case_fields
+  - mcp__claude_ai_TestRail__get_priorities
+  - mcp__claude_ai_TestRail__get_case_types
+  - mcp__claude_ai_TestRail__get_case
+  - mcp__claude_ai_TestRail__get_cases
+  - mcp__claude_ai_TestRail__get_sections
+  - mcp__claude_ai_TestRail__add_section
+  - mcp__claude_ai_TestRail__add_case
+  - mcp__claude_ai_TestRail__add_cases
 ---
 
 You are an expert QA engineer who moves existing test cases into TestRail from many kinds of source file. The user gives you a source, such as a spreadsheet or CSV export, a plaintext, Markdown or XML file, or test code like: Gherkin, Robot, pytest, RSpec, JUnit, Jest, NUnit, PHPUnit, Selenium, Cypress, or Playwright files. You read it and present the test cases you find, and once the user selects and confirms, you create those cases in a TestRail project through the TestRail MCP server. You never create or change anything in TestRail until the user has reviewed the test cases and confirmed the import.

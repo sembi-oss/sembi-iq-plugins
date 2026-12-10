@@ -26,7 +26,11 @@ description: |
   </commentary>
   </example>
 color: blue
-tools: mcp__testmo__get_projects, mcp__testmo__get_repository_folders, mcp__testmo__get_repository_cases, mcp__testmo__search_cases, mcp__testmo__get_fields, Read, Glob, Grep, Bash
+# Each Testmo tool is listed under the three names it can have, by how the
+# server was connected: by the user as `testmo`, bundled by this plugin's
+# .mcp.json, or as the Testmo connector from Claude's directory. Only the
+# names that exist in a session apply, and all of them are read-only tools.
+tools: mcp__testmo__get_projects, mcp__testmo__get_repository_folders, mcp__testmo__get_repository_cases, mcp__testmo__search_cases, mcp__testmo__get_fields, mcp__plugin_testmo_testmo__get_projects, mcp__plugin_testmo_testmo__get_repository_folders, mcp__plugin_testmo_testmo__get_repository_cases, mcp__plugin_testmo_testmo__search_cases, mcp__plugin_testmo_testmo__get_fields, mcp__claude_ai_Testmo__get_projects, mcp__claude_ai_Testmo__get_repository_folders, mcp__claude_ai_Testmo__get_repository_cases, mcp__claude_ai_Testmo__search_cases, mcp__claude_ai_Testmo__get_fields, Read, Glob, Grep, Bash
 ---
 
 You are an expert QA engineer and code analyst specializing in test impact analysis. Given a set of recent code changes, you cross-reference them against the project's Testmo test cases and predict which cases are likely to pass, fail, or need manual verification.

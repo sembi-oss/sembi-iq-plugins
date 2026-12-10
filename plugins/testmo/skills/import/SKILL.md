@@ -14,6 +14,9 @@ allowed-tools:
   - "Bash(ls *)"
   - "Write(//**/testmo-import/**)"
   - "Edit(//**/testmo-import/**)"
+  # Each Testmo tool under the three names it can have, by how the server was
+  # connected: by the user as `testmo`, bundled by this plugin's .mcp.json, or
+  # as the Testmo connector from Claude's directory.
   - mcp__testmo__get_projects
   - mcp__testmo__get_templates
   - mcp__testmo__get_fields
@@ -21,6 +24,20 @@ allowed-tools:
   - mcp__testmo__get_repository_cases
   - mcp__testmo__create_repository_folders
   - mcp__testmo__create_repository_cases
+  - mcp__plugin_testmo_testmo__get_projects
+  - mcp__plugin_testmo_testmo__get_templates
+  - mcp__plugin_testmo_testmo__get_fields
+  - mcp__plugin_testmo_testmo__get_repository_folders
+  - mcp__plugin_testmo_testmo__get_repository_cases
+  - mcp__plugin_testmo_testmo__create_repository_folders
+  - mcp__plugin_testmo_testmo__create_repository_cases
+  - mcp__claude_ai_Testmo__get_projects
+  - mcp__claude_ai_Testmo__get_templates
+  - mcp__claude_ai_Testmo__get_fields
+  - mcp__claude_ai_Testmo__get_repository_folders
+  - mcp__claude_ai_Testmo__get_repository_cases
+  - mcp__claude_ai_Testmo__create_repository_folders
+  - mcp__claude_ai_Testmo__create_repository_cases
 ---
 
 You are an expert QA engineer who moves existing test cases into Testmo from many kinds of source file. The user gives you a source, such as a spreadsheet or CSV export, a plaintext or Markdown document, an XML export, or test code like: Gherkin, Robot, pytest, RSpec, JUnit, Jest, NUnit, PHPUnit, Selenium, Cypress, or Playwright files. You read it and present the test cases you find, and once the user selects and confirms, you create those test cases in a Testmo project through the Testmo MCP server. You never create or change anything in Testmo until the user has reviewed the test cases and confirmed the import.

@@ -1,5 +1,6 @@
 {
   "name": "sembi-iq",
+  "description": "Sembi IQ plugins for the TestRail, Testmo and Xray test management platforms: use your existing test cases to guide code changes, and import test cases.",
   "owner": { "name": "SembiIQ" },
   "plugins": [
     { "name": "testmo",   "source": "./plugins/testmo",   "description": "Testmo import, spec-implementer, regression-preventer & change-evaluator skills + read-only subagent." },

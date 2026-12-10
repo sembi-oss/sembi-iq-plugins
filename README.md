@@ -13,20 +13,20 @@ Each plugin adds test-driven workflows, backed by the TestRail, Testmo, or Xray 
 
 These plugins target Claude (Claude Code and the Claude apps — Desktop, web chat, Cowork). For other agents and tools, the same workflows are published as [agentskills.io](https://agentskills.io/specification) skills in [`sembi-iq-skills`](https://github.com/sembi-oss/sembi-iq-skills).
 
-## Prerequisite — connect the Sembi MCP server
+## Connecting to the Sembi MCP server
 
-The plugins provide the skills and subagent but **do not bundle the required MCP server connection.** You connect to the remote Sembi MCP server yourself, and the connection **must be named `testmo`, `testrail`, or `xray`**. Users should grant only the MCP permissions necessary for the workflows they intend to use and should use read-only access where write access is not required.
+Each plugin works through its product's remote Sembi MCP server.
 
-**For TestRail**, follow the MCP connection steps at: [https://testrail.sembi.com/](https://testrail.sembi.com/)
+**The TestRail and Testmo plugins bundle the connection.** Installing the plugin adds the server, and you sign in to your own TestRail or Testmo instance when you connect it. If you already have that server connected, the plugin uses your existing connection. More help is at [https://testrail.sembi.com/](https://testrail.sembi.com/) and [https://testmo.sembi.com/](https://testmo.sembi.com/).
 
-**For Testmo**, follow the MCP connection steps at: [https://testmo.sembi.com/](https://testmo.sembi.com/)
-
-**For Xray**, follow the MCP connection steps at: [https://xray.sembi.com/](https://xray.sembi.com/)
+**The Xray plugin does not bundle the connection yet.** You connect to the remote Sembi MCP server yourself, and the connection **must be named `xray`**. Follow the MCP connection steps at: [https://xray.sembi.com/](https://xray.sembi.com/)
 
 > [!IMPORTANT]
-> If the MCP server isn't connected (or is connected under a different name), the skills will reference tools that aren't available.
+> If the Xray MCP server isn't connected (or is connected under a different name), the Xray skills will reference tools that aren't available.
 
-The `spec-implementer`, `regression-preventer`, and `change-evaluator` skills only read, so a read-only connection is enough for them. The **`import` skill creates cases and folders**, so it needs a connection with write access.
+Users should grant only the MCP permissions necessary for the workflows they intend to use and should use read-only access where write access is not required. The `spec-implementer`, `regression-preventer`, and `change-evaluator` skills only read, so a read-only connection is enough for them. The **`import` skill creates cases and folders**, so it needs a connection with write access.
+
+Each plugin's own README says what its server can change and what the plugin runs and sends: [TestRail](./plugins/testrail/README.md), [Testmo](./plugins/testmo/README.md).
 
 ## Prerequisite — Python, for Excel and CSV imports only
 

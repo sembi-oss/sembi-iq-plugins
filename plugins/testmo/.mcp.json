@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "testmo": {
+      "type": "http",
+      "url": "https://testmo.sembi.com/mcp"
+    }
+  }
+}

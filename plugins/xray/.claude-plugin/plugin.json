@@ -1,5 +1,9 @@
 {
   "name": "xray",
   "description": "Xray import, spec-implementer, regression-preventer & change-evaluator.",
-  "version": "0.6.0"
+  "version": "0.6.0",
+  "author": {
+    "name": "Sembi, Inc.",
+    "url": "https://www.getxray.app/"
+  }
 }

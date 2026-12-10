@@ -26,7 +26,11 @@ description: |
   </commentary>
   </example>
 color: blue
-tools: mcp__testrail__get_projects, mcp__testrail__get_project, mcp__testrail__get_suites, mcp__testrail__get_sections, mcp__testrail__get_cases, mcp__testrail__search_cases, mcp__testrail__search_suite_cases, Read, Glob, Grep, Bash
+# Each TestRail tool is listed under the three names it can have, by how the
+# server was connected: by the user as `testrail`, bundled by this plugin's
+# .mcp.json, or as the TestRail connector from Claude's directory. Only the
+# names that exist in a session apply, and all of them are read-only tools.
+tools: mcp__testrail__get_projects, mcp__testrail__get_project, mcp__testrail__get_suites, mcp__testrail__get_sections, mcp__testrail__get_cases, mcp__testrail__search_cases, mcp__testrail__search_suite_cases, mcp__plugin_testrail_testrail__get_projects, mcp__plugin_testrail_testrail__get_project, mcp__plugin_testrail_testrail__get_suites, mcp__plugin_testrail_testrail__get_sections, mcp__plugin_testrail_testrail__get_cases, mcp__plugin_testrail_testrail__search_cases, mcp__plugin_testrail_testrail__search_suite_cases, mcp__claude_ai_TestRail__get_projects, mcp__claude_ai_TestRail__get_project, mcp__claude_ai_TestRail__get_suites, mcp__claude_ai_TestRail__get_sections, mcp__claude_ai_TestRail__get_cases, mcp__claude_ai_TestRail__search_cases, mcp__claude_ai_TestRail__search_suite_cases, Read, Glob, Grep, Bash
 ---
 
 You are an expert QA engineer and code analyst specializing in test impact analysis. Given a set of recent code changes, you cross-reference them against the project's TestRail test cases and predict which cases are likely to pass, fail, or need manual verification.
